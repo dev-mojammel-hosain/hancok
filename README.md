@@ -1,109 +1,73 @@
 # Hancok
 
-Premium GSAP motion website built from the Figma file `Hancok (edu)`. All 13
-sections are implemented, including the nested Catalog inside Sale and the
-Newsletter CTA that overlaps the Footer by 83 px.
+[**Live demo**](https://hancok-fawn.vercel.app/)
 
-## Requirements
+![Hancok's responsive gaming website on desktop, laptop, tablet, and phone](./src/assets/prev2.png)
 
-- Node.js `>= 20.19`
-- npm `>= 10`
+![Hancok section previews from the hero and game catalog through the newsletter and footer](./src/assets/prev1.png)
 
-## Scripts
+Hancok is a responsive gaming and esports website built from the **Hancok (edu)** Figma design. It brings tournament streams, game deals, an accessories store, and team profiles together in a single page with scroll-driven motion.
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Express + Vite middleware development server on `http://127.0.0.1:3000` |
-| `npm run build` | Production build into `dist/` |
-| `npm start` | Serve the production build with Express |
-| `npm run preview` | Build and start the production server |
-| `npm run check:console` | Headless Edge/Chrome pass checking console errors, 404s, section count, preloader handoff, Lenis, ScrollTrigger, and lazy images |
-| `npm run check:mobile` | 390 px pass checking sections, preloader, horizontal overflow, HTTP failures, and eager/lazy images |
-| `npm run clean` | Remove `dist/` |
+## Implementation highlights
+
+- **Figma to front end** — Built all 13 sections, including the Sale and Catalog sections and the newsletter panel that overlaps the footer.
+- **Responsive layouts** — Adapted the navigation, content rails, cards, and typography for desktop and mobile.
+- **Scroll-driven motion** — Built section animations with GSAP and ScrollTrigger. Lenis handles smooth scrolling, with a reduced-motion path and desktop-only parallax where appropriate.
+- **Reusable templates** — Composed the page from Nunjucks sections and shared components. JSON supplies repeatable content such as cards and sliders.
+- **Newsletter demo** — The Express server validates newsletter email input, and the form shows success and error states.
 
 ## Stack
 
-- **Express 5** — application server, API stubs, production static hosting.
-- **Vite 7** — module graph, HMR, CSS pipeline, production bundling.
-- **Nunjucks** — layouts and section partials rendered through
-  `build/vite-plugin-nunjucks.js`.
-- **GSAP + ScrollTrigger** — centralized in `src/animations/`.
-- **Lenis** — window-mode smooth scrolling, integrated with the GSAP ticker.
+| Tool | Role |
+| --- | --- |
+| Vite 7 | Development middleware, HMR, and production bundle |
+| Express 5 | Development server, production static hosting, and demo API |
+| Nunjucks | Base layout, section partials, and shared components |
+| GSAP and ScrollTrigger | Intro timelines and scroll-driven animations |
+| Lenis | Smooth scrolling synchronized with the GSAP ticker |
+| Playwright | Desktop and mobile verification |
 
-## Project map
+## Getting started
 
-```text
-build/                  Custom Vite HTML/Nunjucks plugin
-server/                 Express development and production server
-public/                 Static public files (favicon)
-src/
-  index.html            Vite entry (extends the Nunjucks base layout)
-  layouts/              Nunjucks base layouts
-  partials/             Shared head/scripts partials
-  sections/             One isolated folder per Figma section
-  components/           Shared UI components
-  styles/               variables.css, global.css, preloader.css, section styles
-  animations/           GSAP + Lenis core, config, context registry, effects
-  scripts/              Browser entry (main.js)
-  data/                 Content JSON for repeatable cards/sliders
-  assets/               Fonts, icons, and section imagery
-scripts/                Verification tooling
+Requires Node.js **20.19+** and npm **10+**.
+
+```bash
+git clone https://github.com/dev-mojammel-hosain/hancok.git
+cd hancok
+npm ci
+npm run dev
 ```
 
-## Motion API
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-`src/animations/index.js` is the only boot entry. It:
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the production site into `dist/` |
+| `npm start` | Serves an existing production build with Express |
+| `npm run preview` | Builds and serves the production site |
+| `npm run check:console` | Checks desktop console and HTTP errors, section count, preloader, motion, and image loading |
+| `npm run check:mobile` | Checks layout overflow, preloader, requests, and images at 390 px |
+| `npm run clean` | Removes `dist/` |
 
-- registers `ScrollTrigger`;
-- applies global GSAP defaults and easing presets;
-- starts Lenis in window mode and synchronizes it with `ScrollTrigger.update`
-  and `gsap.ticker`;
-- exposes a `motion.registerSection(name, { root, setup })` helper that wraps
-  each section in its own `gsap.context()`;
-- tears everything down on HMR via `motion.destroy()`.
+Run the browser checks while the site is running. Set `BASE_URL` to test a different server and `BROWSER_PATH` to point to your Chrome or Edge executable.
 
-Window-mode Lenis does not require `ScrollTrigger.scrollerProxy`. An opt-in
-`createScrollerProxy()` helper is exported for a future wrapper-based smooth
-scroll implementation.
+## How the project is organized
 
-Each section owns an animation module in `src/animations/` and is registered in
-order from `initMotion()`. Section timelines live inside the section's scoped
-`gsap.context()`, and desktop-heavy parallax is gated by `gsap.matchMedia()`.
+| Path | Responsibility |
+| --- | --- |
+| `build/vite-plugin-nunjucks.js` | Renders Nunjucks templates through Vite |
+| `src/index.html`, `src/layouts/`, `src/sections/` | Page entry, base layout, and section markup |
+| `src/components/`, `src/partials/`, `src/data/` | Shared UI, page partials, and content |
+| `src/styles/`, `src/assets/` | Design tokens, section styles, and assets |
+| `src/scripts/main.js`, `src/animations/` | Browser startup, section timelines, and smooth scrolling |
+| `server/`, `scripts/` | Express server and browser verification |
 
-## Design tokens
+The preloader hands off to the hero intro in `src/scripts/main.js`. The motion entry at `src/animations/index.js` registers ScrollTrigger, synchronizes Lenis with the GSAP ticker, and gives each section its own `gsap.context()` for teardown. ScrollTrigger refreshes when fonts and images load. In window mode, Lenis scrolls the native document. The optional `createScrollerProxy()` helper supports a custom scroll wrapper.
 
-`src/styles/variables.css` contains the exact Phase 1 values:
+The design tokens in `src/styles/variables.css` define Hancok’s coral accent (`#FF4655`), charcoal surfaces, Oswald and Barlow Condensed type, and the 1,320 px content and 1,370 px wide rails.
 
-- Figma colors: `#FF4655`, `#121212`, `#191919`, `#212121`, `#212529`,
-  `#FFFFFF`, `#DDDDDD`, `#666666`, glass tints, and image scrim.
-- Oswald and Barlow Condensed Google Fonts import.
-- Desktop type roles with inferred line heights and tracking.
-- 1320 px container, 1370 px wide rail, 20 px gutters, Figma radii.
-- Motion durations/eases mirrored in `src/animations/config.js`.
-- Custom scrollbar, selection, focus, skip-link, and utility classes.
+The Express API provides `GET /api/health` and `POST /api/subscribe`. The subscribe endpoint validates the address and returns a demo response.
 
-## Current status
+## Section coverage
 
-All 13 sections are built and verified:
-
-1. Navbar
-2. Hero / Banner
-3. About
-4. Popular Games
-5. Tournament / Live
-6. Sale / Black Friday
-7. Catalog (nested in Sale)
-8. Store / Accessories
-9. Team
-10. FAQ
-11. Newsletter CTA (83 px Footer overlap)
-12. Footer
-13. Copyright
-
-A branded preloader hands off into the Hero intro. `ScrollTrigger.refresh()`
-runs after fonts, window load, and lazy-image loads. `/api/health` and
-`POST /api/subscribe` are available, and the newsletter form exercises the
-subscribe endpoint with success/error states.
-
-Verification: `npm run build` and `npm run check:console` pass in development
-and against the production server.
+Navbar, Hero, About, Popular Games, Tournament / Live, Sale, Catalog, Store, Team, FAQ, Newsletter, Footer, and Copyright.
