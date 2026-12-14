@@ -1,6 +1,11 @@
 # Hancok
 
-[**Live demo**](https://hancok-fawn.vercel.app/)
+<div align="center">
+    <a href="https://hancok-fawn.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Live%20Demo-Visit-blue?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Live Demo">
+    </a>
+</div>
+<br>
 
 ![Hancok's responsive gaming website on desktop, laptop, tablet, and phone](./src/assets/prev2.png)
 
@@ -10,11 +15,11 @@ Hancok is a responsive gaming and esports website built from the **Hancok (edu)*
 
 ## Implementation highlights
 
-- **Figma to front end** — Built all 13 sections, including the Sale and Catalog sections and the newsletter panel that overlaps the footer.
-- **Responsive layouts** — Adapted the navigation, content rails, cards, and typography for desktop and mobile.
-- **Scroll-driven motion** — Built section animations with GSAP and ScrollTrigger. Lenis handles smooth scrolling, with a reduced-motion path and desktop-only parallax where appropriate.
-- **Reusable templates** — Composed the page from Nunjucks sections and shared components. JSON supplies repeatable content such as cards and sliders.
-- **Newsletter demo** — The Express server validates newsletter email input, and the form shows success and error states.
+- **Figma to front end** : Built all 13 sections, including the Sale and Catalog sections and the newsletter panel that overlaps the footer.
+- **Responsive layouts** : Adapted the navigation, content rails, cards, and typography for desktop and mobile.
+- **Scroll-driven motion** : Built section animations with GSAP and ScrollTrigger. Lenis handles smooth scrolling, with a reduced-motion path and desktop-only parallax where appropriate.
+- **Reusable templates** : Composed the page from Nunjucks sections and shared components. JSON supplies repeatable content such as cards and sliders.
+- **Newsletter demo** : The Express server validates newsletter email input, and the form shows success and error states.
 
 ## Stack
 
