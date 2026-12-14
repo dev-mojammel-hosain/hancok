@@ -1,0 +1,28 @@
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{% if pageTitle %}{{ pageTitle }}{% else %}{{ siteName }}{% endif %}</title>
+    <meta
+      name="description"
+      content="{% if pageDescription %}{{ pageDescription }}{% else %}{{ siteDescription }}{% endif %}"
+    />
+    <meta name="robots" content="noindex" />
+
+    <meta name="theme-color" content="#121212" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <style>
+      html {
+        background: #121212;
+        color-scheme: dark;
+      }
+    </style>
+
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>

@@ -1,0 +1,72 @@
+{% set saleItems = [
+  {
+    title: "Horizon Zero Dawn™ Complete Edition",
+    studio: "Guerrilla Games",
+    image: "/assets/sale/sale11.png",
+    alt: "Horizon Zero Dawn cover",
+    plus: true
+  },
+  {
+    title: "Disciples: Liberation",
+    studio: "Frima Studio",
+    image: "/assets/sale/sale31.png",
+    alt: "Disciples Liberation cover",
+    plus: false
+  },
+  {
+    title: "Football Manager 2021",
+    studio: "Sports Interactive",
+    image: "/assets/sale/sale41.png",
+    alt: "Football Manager 2021 cover",
+    plus: false
+  },
+  {
+    title: "UPDATE XII",
+    studio: "Brace Yourself Games",
+    image: "/assets/sale/sale51.png",
+    alt: "UPDATE XII cover",
+    plus: false
+  }
+] %}
+
+<section class="s-sale" data-section="sale" id="sale">
+  <div class="container">
+    <div class="s-sale__heading" data-sale-heading>
+      <h2 class="s-sale__title-heading">
+        <span class="s-sale__line"><span data-sale-line>TOP GAMES ON BLACK FRIDAY</span></span>
+        <span class="s-sale__line"><span data-sale-line>SALE</span></span>
+      </h2>
+      <span class="s-sale__rule" data-sale-rule aria-hidden="true"></span>
+    </div>
+
+    <div class="s-sale__grid" data-sale-grid>
+      {% for item in saleItems %}
+        <article class="s-sale__card" data-sale-card>
+          <div class="s-sale__cover">
+            <img
+              src="{{ item.image }}"
+              alt="{{ item.alt }}"
+              width="315"
+              height="430"
+              loading="lazy"
+              decoding="async"
+            />
+            {% if item.plus %}
+              <img class="s-sale__plus" src="/assets/sale/sale-icon.svg" alt="" width="30" height="30" />
+            {% endif %}
+          </div>
+
+          <div class="s-sale__price" data-sale-price>
+            <h3 class="s-sale__card-title">{{ item.title }}</h3>
+            <p class="s-sale__studio">{{ item.studio }}</p>
+            <div class="s-sale__price-row">
+              <span class="s-sale__badge">−40%</span>
+              <span class="s-sale__old">$19.99</span>
+              <span class="s-sale__new">$7.99</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

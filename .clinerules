@@ -1,0 +1,72 @@
+# Hancok Project Workflow
+
+## Trigger: “continue next node” / “next node”
+
+When the user says **“continue next node”** or **“next node”**:
+
+1. Read `FIGMA_PLAN.md`.
+2. Find the first unchecked section in the **Progress checklist** (`- [ ]`).
+3. If no unchecked section exists, report that all 13 sections are complete and stop.
+4. Build **ONLY that single section**. Do not start, preview, or modify the next section.
+
+## Required steps for the selected section
+
+### a) Inspect Figma
+- Create a Figma MCP session with `create_session`, then use `get_metadata` and `get_design_context` **only** for that section’s primary and important nested `node-id`s listed in `FIGMA_PLAN.md`.
+- Use `get_variable_defs` only if token values are needed; this file currently has no Figma variables.
+- Do not query the whole file, page, or unrelated sections.
+- If the Figma API is rate-limited (HTTP 429) or unavailable, use the node IDs and asset notes already recorded in `FIGMA_PLAN.md`. Never invent IDs or assets.
+
+### b) Export assets
+- Export every required image/SVG for that section into **`/public/assets/<section-slug>/`**.
+- Create the folder if it does not exist.
+- Use the exact `node-id` values in `FIGMA_PLAN.md`.
+- `get_design_context` returns temporary asset URLs that expire after ~7 days; download them immediately with `curl -L` or `Invoke-WebRequest`.
+- Optimize photos to AVIF/WebP with a fallback; preserve transparency for cutouts; optimize SVGs.
+- Never use temporary Figma URLs at runtime. Do not export assets for later sections.
+
+### c) Build markup and styles
+- Build responsive HTML/CSS/JS using the existing `src/styles/variables.css` and `src/styles/global.css` tokens, container widths, gutters, typography roles, and motion tokens.
+- Keep the section isolated:
+  - `src/sections/<section-slug>/index.njk`
+  - `src/styles/sections/<section-slug>.css`
+  - `src/animations/<section-slug>.js`
+  - `public/assets/<section-slug>/`
+- Use the section root `<section class="s-<slug>" data-section="<slug>" id="<slug>">`.
+- Scope all CSS to the section root; no global selector leakage.
+- Do not add new colors, fonts, spacing, or eases without approval.
+- Include semantic markup, accessible names, focus-visible states, touch targets, `alt` text, and reduced-motion behavior.
+- Use the Figma copy recorded in the plan. Flag typos/lorem ipsum rather than silently changing meaning.
+
+### d) Add motion
+- Create the dedicated module **`src/animations/<section-slug>.js`**.
+- Use `motion.registerSection('<section-slug>', { root, setup })` so all tweens and ScrollTriggers live inside a scoped `gsap.context()`.
+- Register the module in **`src/animations/index.js`** (import it and invoke its initializer inside `initMotion()`, preserving section order).
+- Reuse the shared effect presets and `gsap.matchMedia()` for responsive/reduced-motion branches.
+- Register any extra GSAP plugins needed by the section (for example `Flip`, `Draggable`, `InertiaPlugin`, `Observer`) in that module, or in `animations/index.js` if reused by later sections.
+- Keep Lenis as the only smooth-scroll layer. Use `motion.stopScroll()` / `motion.startScroll()` for menus or modals.
+- No unscoped global selectors or free-standing `ScrollTrigger` instances.
+
+### e) Update the roadmap
+- After the section is built **and verified**, immediately change its checklist line in `FIGMA_PLAN.md` from `- [ ]` to `- [x]`.
+- Do not mark a section complete before the build and browser checks pass.
+
+### f) Stop
+- **Stop immediately after completing that one section.**
+- Report what was built, assets exported, motion registered, and verification results.
+- Wait for the user’s next command.
+
+## Guardrails
+
+- **One section per command.** Never build two sections in one response.
+- **Never skip ahead.** The checklist order is the build order.
+- If the first unchecked section is already built or its checkbox is wrong, report the mismatch and stop rather than guessing.
+- Nested sections are still separate build steps:
+  - `07 - Catalog` mounts inside the Sale composition (`40:67`).
+  - `11 - Newsletter CTA` mounts inside the Footer composition (`62:2`) and preserves the 83 px overlap.
+- Do not refactor unrelated sections, global tokens, or the motion foundation during a section build.
+- Do not remove the temporary foundation canvas until the section that replaces it is approved.
+- Do not re-query the Figma MCP server repeatedly; respect its rate limits.
+- Never reuse image references or temporary asset URLs from a different Figma file. Resolve current assets through this file’s `get_design_context`.
+- Verify with `npm run build` and `npm run check:console`; fix failures within the current section only.
+- If a required asset is missing, mismatched, or rate-limited, report it clearly and stop rather than substituting unrelated art.

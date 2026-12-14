@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="70" height="68.8639" viewBox="0 0 70 68.8639" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="play-btn">
+<mask id="stroke0_0_6" fill="white">
+<path d="M70 34.432C70 53.4482 54.33 68.8639 35 68.8639C15.67 68.8639 0 53.4482 0 34.432C0 15.4157 15.67 0 35 0C54.33 0 70 15.4157 70 34.432Z"/>
+</mask>
+<ellipse id="Ellipse 6" cx="35" cy="34.432" rx="35" ry="34.432" stroke-width="2" stroke="white" mask="url(#stroke0_0_6)"/>
+<g id="play" clip-path="url(#clip0_0_6)">
+<path id="Vector" d="M43.6109 32.6862L28.4859 23.8895C27.257 23.1751 25.375 23.8684 25.375 25.6353V43.2245C25.375 44.8096 27.1238 45.765 28.4859 44.9703L43.6109 36.1778C44.9602 35.3958 44.9645 33.4682 43.6109 32.6862V32.6862Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="22" height="21.6429" fill="white" transform="translate(24 23.6105)"/>
+</clipPath>
+</defs>
+</svg>

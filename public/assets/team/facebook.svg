@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="35.8654" viewBox="0 0 36 35.8654" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="facebook">
+<ellipse id="Ellipse 2" cx="18" cy="17.9327" rx="17.5" ry="17.4327" fill="#FF4655" stroke="black"/>
+<g id="facebook-f" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M22.1539 19.676L22.7094 16.0704H19.2363V13.7306C19.2363 12.7442 19.7215 11.7827 21.277 11.7827H22.8559V8.71287C22.8559 8.71287 21.423 8.46928 20.0531 8.46928C17.193 8.46928 15.3234 10.1962 15.3234 13.3224V16.0704H12.1441V19.676H15.3234V28.3924H19.2363V19.676H22.1539Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_9">
+<rect width="20" height="19.9231" fill="white" transform="translate(7.5 8.46928)"/>
+</clipPath>
+</defs>
+</svg>

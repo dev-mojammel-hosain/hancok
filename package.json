@@ -1,0 +1,29 @@
+{
+  "name": "hancok",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hancok — premium GSAP motion website built with Vite, Express, and Nunjucks.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js --production",
+    "preview": "npm run build && npm run start",
+    "check:console": "node scripts/check-console.mjs",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^5.1.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "vite": "^7.1.5"
+  }
+}

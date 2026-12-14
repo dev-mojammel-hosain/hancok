@@ -1,0 +1,300 @@
+/*
+ * Hancok design tokens
+ * Extracted from the Figma audit (frame "Desktop - 1", 1:2).
+ * Every color below is an exact source value unless marked "proposed".
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------
+   * Color — exact Figma values
+   * ------------------------------------------------------------------ */
+  --color-accent: #ff4655;
+  --color-accent-strong: #d93a47; /* proposed: AA-safe small white-on-red */
+  --color-ink-900: #121212;
+  --color-ink-850: #191919;
+  --color-ink-800: #212529;
+  --color-surface: #212121;
+  --color-white: #ffffff;
+  --color-grey-300: #dddddd;
+  --color-grey-500: #666666;
+
+  /* Proposed accessibility-safe muted tints for small text on dark bands. */
+  --color-grey-450: #8a8a8a;
+  --color-grey-400: #9a9a9a;
+
+  --color-glass-29: rgba(37, 36, 36, 0.29);
+  --color-glass-38: rgba(37, 36, 36, 0.38);
+  --color-scrim-image: rgba(0, 0, 0, 0.2);
+  --color-transparent: rgba(0, 0, 0, 0);
+
+  /* Semantic aliases */
+  --bg-page: var(--color-ink-900);
+  --bg-section-a: var(--color-ink-900);
+  --bg-section-b: var(--color-ink-850);
+  --bg-card: var(--color-surface);
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-grey-300);
+  --text-muted: var(--color-grey-500);
+  --text-muted-accessible: var(--color-grey-450);
+  --text-inverse: var(--color-ink-900);
+  --border-subtle: var(--color-grey-500);
+  --focus-ring-color: var(--color-white);
+  --scrollbar-track: var(--color-ink-900);
+  --scrollbar-thumb: #2e2e2e;
+  --scrollbar-thumb-hover: var(--color-accent);
+
+  /* ------------------------------------------------------------------
+   * Typography — families and weights
+   * ------------------------------------------------------------------ */
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Oswald", "Arial Narrow", sans-serif;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ------------------------------------------------------------------
+   * Typography — exact desktop roles
+   * Line heights are inferred from Figma text-box heights where the
+   * source style did not expose an explicit lineHeight.
+   * ------------------------------------------------------------------ */
+  --fs-logo: 35px;
+  --lh-logo: 1.2;
+  --ls-logo: 0.03em;
+
+  --fs-hero: 60px;
+  --lh-hero: 1.48;
+  --ls-hero: 0em;
+
+  --fs-hero-eyebrow: 27px;
+  --lh-hero-eyebrow: 1.48;
+  --ls-hero-eyebrow: 0.1em;
+
+  --fs-section: 38px;
+  --lh-section: 1.47;
+  --ls-section: 0.07em;
+
+  --fs-faq-heading: 38px;
+  --lh-faq-heading: 1.2;
+  --ls-faq-heading: 0.1em;
+
+  --fs-subhead: 27px;
+  --lh-subhead: 1.48;
+  --ls-subhead: 0.03em;
+
+  --fs-counter: 60px;
+  --lh-counter: 1.2;
+  --ls-counter: 0em;
+  --ls-counter-alt: 0.03em;
+
+  --fs-counter-label: 18px;
+  --lh-counter-label: 1.5;
+  --ls-counter-label: 0.02em;
+
+  --fs-body-lg: 18px;
+  --lh-body-lg: 1.5;
+  --ls-body-lg: 0em;
+
+  --fs-body: 16px;
+  --lh-body: 1.5;
+  --ls-body: 0em;
+
+  --fs-checklist: 18px;
+  --lh-checklist: 1.22;
+  --ls-checklist: 0em;
+
+  --fs-card-title: 22px;
+  --lh-card-title: 1.18;
+  --ls-card-title: 0.07em;
+
+  --fs-stream-title: 22px;
+  --lh-stream-title: 1.16;
+  --ls-stream-title: 0.06em;
+
+  --fs-meta: 16px;
+  --lh-meta: 1.5;
+  --ls-meta: 0.1em;
+
+  --fs-price: 16px;
+  --lh-price: 1.5;
+  --ls-price: 0.06em;
+
+  --fs-discount: 14px;
+  --lh-discount: 1.5;
+  --ls-discount: 0.1em;
+
+  --fs-product-title: 25px;
+  --lh-product-title: 1.48;
+  --ls-product-title: 0em;
+
+  --fs-product-price: 40px;
+  --lh-product-price: 1.48;
+  --ls-product-price: 0.15em;
+
+  --fs-match-score: 40px;
+  --lh-match-score: 1.47;
+  --ls-match-score: 0.15em;
+
+  --fs-match-team: 32px;
+  --lh-match-team: 1.17;
+  --ls-match-team: 0.03em;
+
+  --fs-team-title: 30px;
+  --lh-team-title: 1.2;
+  --ls-team-title: 0em;
+
+  --fs-faq-question: 22px;
+  --lh-faq-question: 1.2;
+  --ls-faq-question: 0.06em;
+
+  --fs-faq-number: 38px;
+  --lh-faq-number: 1.2;
+  --ls-faq-number: 0.1em;
+
+  --fs-newsletter: 40px;
+  --lh-newsletter: 1.2;
+  --ls-newsletter: 0em;
+
+  --fs-small: 16px;
+  --lh-small: 1.2;
+  --ls-small: 0em;
+
+  --fs-footer-title: 25px;
+  --lh-footer-title: 1.2;
+  --ls-footer-title: 0.07em;
+
+  --fs-copyright: 20px;
+  --lh-copyright: 1.2;
+  --ls-copyright: 0em;
+
+  /* Font shorthands for utilities and section styles */
+  --type-logo: var(--fw-bold) var(--fs-logo) / var(--lh-logo) var(--font-condensed);
+  --type-hero: var(--fw-semibold) var(--fs-hero) / var(--lh-hero) var(--font-display);
+  --type-hero-eyebrow: var(--fw-regular) var(--fs-hero-eyebrow) / var(--lh-hero-eyebrow) var(--font-display);
+  --type-section: var(--fw-semibold) var(--fs-section) / var(--lh-section) var(--font-display);
+  --type-section-right: var(--fw-semibold) var(--fs-section) / var(--lh-section) var(--font-condensed);
+  --type-faq-heading: var(--fw-semibold) var(--fs-faq-heading) / var(--lh-faq-heading) var(--font-condensed);
+  --type-subhead: var(--fw-semibold) var(--fs-subhead) / var(--lh-subhead) var(--font-display);
+  --type-counter: var(--fw-semibold) var(--fs-counter) / var(--lh-counter) var(--font-condensed);
+  --type-counter-label: var(--fw-light) var(--fs-counter-label) / var(--lh-counter-label) var(--font-display);
+  --type-body-lg: var(--fw-regular) var(--fs-body-lg) / var(--lh-body-lg) var(--font-display);
+  --type-body: var(--fw-regular) var(--fs-body) / var(--lh-body) var(--font-display);
+  --type-checklist: var(--fw-regular) var(--fs-checklist) / var(--lh-checklist) var(--font-condensed);
+  --type-card-title: var(--fw-semibold) var(--fs-card-title) / var(--lh-card-title) var(--font-condensed);
+  --type-stream-title: var(--fw-semibold) var(--fs-stream-title) / var(--lh-stream-title) var(--font-condensed);
+  --type-meta: var(--fw-regular) var(--fs-meta) / var(--lh-meta) var(--font-display);
+  --type-price: var(--fw-regular) var(--fs-price) / var(--lh-price) var(--font-display);
+  --type-discount: var(--fw-regular) var(--fs-discount) / var(--lh-discount) var(--font-display);
+  --type-product-title: var(--fw-semibold) var(--fs-product-title) / var(--lh-product-title) var(--font-display);
+  --type-product-price: var(--fw-medium) var(--fs-product-price) / var(--lh-product-price) var(--font-display);
+  --type-match-score: var(--fw-medium) var(--fs-match-score) / var(--lh-match-score) var(--font-display);
+  --type-match-team: var(--fw-medium) var(--fs-match-team) / var(--lh-match-team) var(--font-condensed);
+  --type-team-title: var(--fw-semibold) var(--fs-team-title) / var(--lh-team-title) var(--font-condensed);
+  --type-faq-question: var(--fw-semibold) var(--fs-faq-question) / var(--lh-faq-question) var(--font-condensed);
+  --type-faq-number: var(--fw-semibold) var(--fs-faq-number) / var(--lh-faq-number) var(--font-condensed);
+  --type-newsletter: var(--fw-semibold) var(--fs-newsletter) / var(--lh-newsletter) var(--font-condensed);
+  --type-label: var(--fw-medium) var(--fs-small) / var(--lh-small) var(--font-condensed);
+  --type-footer-title: var(--fw-semibold) var(--fs-footer-title) / var(--lh-footer-title) var(--font-condensed);
+  --type-copyright: var(--fw-regular) var(--fs-copyright) / var(--lh-copyright) var(--font-condensed);
+
+  /* ------------------------------------------------------------------
+   * Spacing — 4px base scale
+   * ------------------------------------------------------------------ */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-7: 1.75rem; /* 28 */
+  --space-8: 2rem; /* 32 */
+  --space-9: 2.25rem; /* 36 */
+  --space-10: 2.5rem; /* 40 */
+  --space-11: 2.75rem; /* 44 */
+  --space-12: 3rem; /* 48 */
+  --space-14: 3.5rem; /* 56 */
+  --space-16: 4rem; /* 64 */
+  --space-20: 5rem; /* 80 */
+  --space-22: 5.5rem; /* 88 */
+  --space-24: 6rem; /* 96 */
+  --space-25: 6.25rem; /* 100 */
+  --space-30: 7.5rem; /* 120 */
+
+  --section-padding: clamp(4.5rem, 4.7vw, 5.625rem); /* 72 → 90 */
+  --section-padding-lg: clamp(5rem, 5.2vw, 6.25rem); /* 80 → 100 */
+  --section-padding-tight: clamp(2.5rem, 2.9vw, 3.4375rem); /* 40 → 55 */
+
+  /* ------------------------------------------------------------------
+   * Layout — exact Figma container and gutters
+   * ------------------------------------------------------------------ */
+  --container: 1320px;
+  --container-wide: 1370px;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --grid-gutter: 1.25rem; /* 20 */
+  --team-row-gap: 1.875rem; /* 30 */
+  --faq-col-gap: 15.125rem; /* 242 */
+  --faq-row-gap: 9.4375rem; /* 151 */
+  --header-height: 4.5rem; /* proposed sticky height */
+
+  /* ------------------------------------------------------------------
+   * Radii, borders, focus
+   * ------------------------------------------------------------------ */
+  --radius-none: 0;
+  --radius-counter: 0 50px 0 50px;
+  --radius-image: 0 0 65px 0;
+  --radius-input: 30px;
+  --radius-pill: 999px;
+
+  --border-hairline: 1px;
+  --border-accent: 3px;
+  --border-hero: 4px;
+  --border-frame: 7px;
+
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 4px;
+
+  /* ------------------------------------------------------------------
+   * Motion — mirrored by src/animations/config.js
+   * ------------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sport: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-micro: 200ms;
+  --duration-fast: 350ms;
+  --duration-base: 700ms;
+  --duration-reveal: 1000ms;
+  --duration-cinematic: 1600ms;
+
+  --stagger-tight: 60ms;
+  --stagger-base: 80ms;
+  --stagger-loose: 120ms;
+
+  /* ------------------------------------------------------------------
+   * Scrollbar
+   * ------------------------------------------------------------------ */
+  --scrollbar-size: 12px;
+
+  /* ------------------------------------------------------------------
+   * Layers
+   * ------------------------------------------------------------------ */
+  --z-below: -1;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-cursor: 300;
+  --z-preloader: 400;
+
+  /*
+   * Breakpoints — use literal values in media queries:
+   * 1440 / 1200 / 1024 / 900 / 768 / 640 / 480
+   */
+}

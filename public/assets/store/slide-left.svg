@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="slide-left">
+<circle id="Ellipse 4" cx="25" cy="25" r="24.5" fill="#FF4655" stroke="white"/>
+<g id="angle-left">
+<path id="Vector" d="M21.2383 24.3359L26.5508 19.0234C26.918 18.6562 27.5117 18.6562 27.875 19.0234L28.7578 19.9062C29.125 20.2734 29.125 20.8672 28.7578 21.2305L24.9961 25L28.7617 28.7656C29.1289 29.1328 29.1289 29.7266 28.7617 30.0898L27.8789 30.9766C27.5117 31.3437 26.918 31.3437 26.5547 30.9766L21.2422 25.6641C20.8711 25.2969 20.8711 24.7031 21.2383 24.3359V24.3359Z" fill="white"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hancok">
+  <rect width="64" height="64" rx="12" fill="#121212" />
+  <path d="M20 16v32M44 16v32M20 32h24" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square" />
+  <circle cx="51" cy="13" r="5" fill="#FF4655" />
+</svg>

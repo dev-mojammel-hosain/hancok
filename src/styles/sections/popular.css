@@ -1,0 +1,186 @@
+/* 04 — Popular Games */
+
+.s-popular {
+  position: relative;
+  overflow: clip;
+  padding-block: 90px;
+  background: var(--color-ink-850);
+  color: var(--color-white);
+}
+
+.s-popular__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 651px) minmax(0, 651px);
+  gap: 19px;
+  align-items: end;
+  max-width: 1321px;
+  margin-inline: auto;
+}
+
+.s-popular__left {
+  position: relative;
+  aspect-ratio: 651 / 605;
+}
+
+.s-popular__blob {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: auto;
+}
+
+.s-popular__cutout {
+  position: absolute;
+  inset-block-end: 0;
+  left: 10.6%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+}
+
+.s-popular__right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 651 / 605;
+}
+
+.s-popular__heading {
+  width: min(500px, 100%);
+  margin-block-start: 25px;
+  margin-inline-start: auto;
+}
+
+.s-popular__title {
+  margin: 0;
+  font: var(--type-section-right);
+  letter-spacing: var(--ls-section);
+  line-height: 1.2;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.s-popular__line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.06em;
+}
+
+.s-popular__line > span {
+  display: block;
+}
+
+.s-popular__rule {
+  display: block;
+  width: 105px;
+  height: 3px;
+  margin-block-start: 10px;
+  margin-inline-start: auto;
+  background: var(--color-accent);
+  transform-origin: right center;
+}
+
+.s-popular__trend {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 651 / 400;
+  margin-block-start: auto;
+  object-fit: cover;
+}
+
+.s-popular__controls {
+  position: absolute;
+  right: 15px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.s-popular__control {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.s-popular__control img {
+  width: 40px;
+  height: 40px;
+}
+
+.s-popular__control:hover {
+  transform: translateX(3px);
+}
+
+.s-popular__control:first-child:hover {
+  transform: translateX(-3px);
+}
+
+@media (max-width: 1100px) {
+  .s-popular {
+    padding-block: 72px;
+  }
+
+  .s-popular__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .s-popular__controls {
+    right: 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .s-popular__stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .s-popular__left,
+  .s-popular__right {
+    aspect-ratio: auto;
+  }
+
+  .s-popular__left {
+    min-height: 420px;
+  }
+
+  .s-popular__cutout {
+    left: 50%;
+    width: auto;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .s-popular__heading {
+    width: 100%;
+    margin-block-start: 0;
+  }
+
+  .s-popular__title {
+    font-size: clamp(1.75rem, 7vw, 2.375rem);
+  }
+
+  .s-popular__trend {
+    margin-block-start: 24px;
+  }
+
+  .s-popular__controls {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    margin-block-start: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .s-popular__left {
+    min-height: 340px;
+  }
+}

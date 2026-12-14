@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" class="no-js" data-motion="idle">
+  <head>
+    {% include "partials/head.njk" %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {% block content %}{% endblock %}
+
+    {% include "partials/scripts.njk" %}
+  </body>
+</html>

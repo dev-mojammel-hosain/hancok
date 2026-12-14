@@ -1,0 +1,21 @@
+{% extends "layouts/base.njk" %}
+
+{% set pageTitle = "Hancok — Gaming Experience" %}
+{% set pageDescription = "Hancok — premium gaming community, store, tournaments, and esports." %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+  {% include "sections/navbar/index.njk" %}
+
+  <main id="main" tabindex="-1">
+    {% include "sections/hero/index.njk" %}
+    {% include "sections/about/index.njk" %}
+    {% include "sections/popular/index.njk" %}
+    {% include "sections/tournament/index.njk" %}
+    {% include "sections/sale/index.njk" %}
+    {% include "sections/catalog/index.njk" %}
+    {% include "sections/store/index.njk" %}
+    {% include "sections/team/index.njk" %}
+  </main>
+{% endblock %}

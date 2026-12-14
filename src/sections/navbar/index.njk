@@ -1,0 +1,97 @@
+{% set navItems = [
+  { label: "Home", href: "#main" },
+  { label: "About us", href: "#about" },
+  { label: "Tournament", href: "#tournament" },
+  { label: "Store", href: "#store" },
+  { label: "Team", href: "#team" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact Us", href: "#contact" }
+] %}
+
+<header class="s-navbar" data-section="navbar" data-navbar id="navbar">
+  <div class="s-navbar__bar" data-navbar-bar>
+    <div class="container s-navbar__inner">
+      <a class="s-navbar__logo" href="#main" aria-label="Hancok home" data-navbar-intro>
+        <span>Hancok</span>
+        <span class="s-navbar__logo-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="s-navbar__nav" aria-label="Primary">
+        <ul class="s-navbar__links" role="list">
+          {% for item in navItems %}
+            <li>
+              <a
+                class="s-navbar__link"
+                href="{{ item.href }}"
+                {% if loop.first %}aria-current="page"{% endif %}
+                data-navbar-intro
+              >{{ item.label }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div class="s-navbar__actions">
+        <button
+          class="s-navbar__icon-button s-navbar__globe"
+          type="button"
+          aria-label="Change language"
+          data-navbar-intro
+        >
+          <img src="/assets/navbar/globe.svg" alt="" width="25" height="25" />
+        </button>
+
+        <a class="s-navbar__signin" href="#signin" aria-label="Sign in" data-navbar-intro>
+          <img src="/assets/navbar/sign-in.svg" alt="" width="14" height="14" />
+          <span>Sign In</span>
+        </a>
+
+        <button
+          class="s-navbar__icon-button s-navbar__search"
+          type="button"
+          aria-label="Search"
+          data-navbar-intro
+        >
+          <img src="/assets/navbar/search.svg" alt="" width="25" height="25" />
+        </button>
+
+        <button
+          class="s-navbar__menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+          data-navbar-toggle
+          data-navbar-intro
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-navbar__drawer" id="navbar-menu" data-navbar-drawer hidden>
+    <nav class="s-navbar__drawer-inner" aria-label="Mobile navigation">
+      <p class="s-navbar__drawer-label">Menu</p>
+
+      <ul class="s-navbar__drawer-links" role="list">
+        {% for item in navItems %}
+          <li>
+            <a
+              href="{{ item.href }}"
+              {% if loop.first %}aria-current="page"{% endif %}
+              data-navbar-close
+            >{{ item.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <a class="s-navbar__drawer-signin" href="#signin" data-navbar-close>
+        <img src="/assets/navbar/sign-in.svg" alt="" width="16" height="16" />
+        <span>Sign In</span>
+      </a>
+    </nav>
+  </div>
+</header>

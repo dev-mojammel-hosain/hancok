@@ -1,0 +1,39 @@
+{% set products = [
+  { title: "Gaming Controller", image: "/assets/store/gaming-product51.png", alt: "Gaming controller" },
+  { title: "Gaming Keyboard", image: "/assets/store/gaming-product21.png", alt: "Gaming keyboard" },
+  { title: "Gaming Monitor", image: "/assets/store/gaming-product41.png", alt: "Gaming monitor" },
+  { title: "Gaming Controller", image: "/assets/store/gaming-product51.png", alt: "Gaming controller" }
+] %}
+
+<section class="s-store" data-section="store" id="store">
+  <div class="container--wide">
+    <div class="s-store__heading" data-store-heading>
+      <h2 class="s-store__title">
+        <span class="s-store__line"><span data-store-line>WE PROVIDE ALL GAMING</span></span>
+        <span class="s-store__line"><span data-store-line>ACCESSORIES</span></span>
+      </h2>
+      <span class="s-store__rule" data-store-rule aria-hidden="true"></span>
+    </div>
+
+    <div class="s-store__rail" data-store-rail>
+      <button class="s-store__arrow s-store__arrow--prev" type="button" aria-label="Previous products" data-store-prev>
+        <img src="/assets/store/slide-left.svg" alt="" width="50" height="50" />
+      </button>
+
+      <div class="s-store__grid" data-store-grid>
+        {% for product in products %}
+          <article class="s-store__card" data-store-card>
+            <p class="s-store__price">$95</p>
+            <img class="s-store__image" src="{{ product.image }}" alt="{{ product.alt }}" width="240" height="240" loading="lazy" decoding="async" />
+            <h3 class="s-store__product-title">{{ product.title }}</h3>
+            <button class="s-store__cart" type="button" data-store-add>ADD TO CART</button>
+          </article>
+        {% endfor %}
+      </div>
+
+      <button class="s-store__arrow s-store__arrow--next" type="button" aria-label="Next products" data-store-next>
+        <img src="/assets/store/slide-right.svg" alt="" width="50" height="50" />
+      </button>
+    </div>
+  </div>
+</section>

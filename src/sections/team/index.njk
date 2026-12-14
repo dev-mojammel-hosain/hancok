@@ -1,0 +1,55 @@
+{% set teams = [
+  { name: "Paladins", image: "/assets/team/team11.png", alt: "Paladins team" },
+  { name: "CS:GO", image: "/assets/team/team21.png", alt: "CS:GO team" },
+  { name: "DOTA 2", image: "/assets/team/team31.png", alt: "DOTA 2 team" },
+  { name: "VALORANT", image: "/assets/team/team41.png", alt: "VALORANT team" }
+] %}
+
+<section class="s-team" data-section="team" id="team">
+  <div class="container">
+    <div class="s-team__heading" data-team-heading>
+      <h2 class="s-team__title">
+        <span class="s-team__line"><span data-team-line>MEET OUR PROFESSIONAL ELITE</span></span>
+        <span class="s-team__line"><span data-team-line>TEAM</span></span>
+      </h2>
+      <span class="s-team__rule" data-team-rule aria-hidden="true"></span>
+    </div>
+
+    <div class="s-team__grid" data-team-grid>
+      {% for team in teams %}
+        <article class="s-team__card{% if loop.first %} is-open{% endif %}" data-team-card>
+          <img class="s-team__image" src="{{ team.image }}" alt="{{ team.alt }}" width="650" height="428" loading="lazy" decoding="async" />
+
+          <div class="s-team__overlay" data-team-overlay>
+            <button
+              class="s-team__toggle"
+              type="button"
+              aria-expanded="{{ 'true' if loop.first else 'false' }}"
+              aria-controls="team-details-{{ loop.index }}"
+              data-team-toggle
+            >
+              <span class="s-team__name">{{ team.name }}</span>
+              <span class="s-team__plus" aria-hidden="true"></span>
+            </button>
+
+            <div class="s-team__details" id="team-details-{{ loop.index }}" data-team-details>
+              <div class="s-team__details-main">
+                <p class="s-team__body">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
+                  elit tellus, luctus nec ullamcorper.
+                </p>
+                <a class="s-team__cta" href="#contact">Know more</a>
+              </div>
+
+              <div class="s-team__socials" aria-label="{{ team.name }} social links">
+                <a href="#" aria-label="Facebook"><img src="/assets/team/facebook.svg" alt="" width="35" height="35" /></a>
+                <a href="#" aria-label="LinkedIn"><img src="/assets/team/linkedin.svg" alt="" width="35" height="35" /></a>
+                <a href="#" aria-label="Twitter"><img src="/assets/team/twitter.svg" alt="" width="35" height="35" /></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
