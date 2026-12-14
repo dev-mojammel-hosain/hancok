@@ -6,6 +6,11 @@
 {% block body_class %}page-home{% endblock %}
 
 {% block content %}
+  <div class="preloader" data-preloader aria-hidden="true">
+    <span class="preloader__mark">Hancok<span>.</span></span>
+    <span class="preloader__track"><span></span></span>
+  </div>
+
   {% include "sections/navbar/index.njk" %}
 
   <main id="main" tabindex="-1">
@@ -17,5 +22,9 @@
     {% include "sections/catalog/index.njk" %}
     {% include "sections/store/index.njk" %}
     {% include "sections/team/index.njk" %}
+    {% include "sections/faq/index.njk" %}
+    {% include "sections/newsletter/index.njk" %}
+    {% include "sections/footer/index.njk" %}
+    {% include "sections/copyright/index.njk" %}
   </main>
 {% endblock %}

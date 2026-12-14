@@ -13,6 +13,7 @@
     "start": "node server/index.js --production",
     "preview": "npm run build && npm run start",
     "check:console": "node scripts/check-console.mjs",
+    "check:mobile": "node scripts/check-mobile.mjs",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "dependencies": {

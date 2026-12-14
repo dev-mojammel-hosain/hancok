@@ -5,7 +5,7 @@
 **Page / frame:** Page 1 (`0:1`) / `Desktop - 1` (`1:2`)
 **Design size:** 1920 × 8780 px — one desktop frame only
 **Inspected with:** official Figma MCP — `create_session`, `get_metadata` (full 455-line node tree), `get_design_context` on Hero (`19:2`), and `get_variable_defs` (no file variables).
-**Current state:** Foundation is built. Sections 01–09 are built; sections 10–13 are pending.
+**Current state:** All 13 sections are built. Final polish and production verification are complete.
 
 > **Source of truth:** this file controls build order, node IDs, asset exports, and motion plans. `.clinerules` defines the “continue next node” workflow.
 >
@@ -35,12 +35,12 @@
 - [x] 07 - Catalog (node-id: 40:65)
 - [x] 08 - Store / Accessories (node-id: 48:74)
 - [x] 09 - Team (node-id: 54:80)
-- [ ] 10 - FAQ (node-id: 57:8)
-- [ ] 11 - Newsletter CTA (node-id: 59:11)
-- [ ] 12 - Footer (node-id: 62:2)
-- [ ] 13 - Copyright (node-id: 62:9)
+- [x] 10 - FAQ (node-id: 57:8)
+- [x] 11 - Newsletter CTA (node-id: 59:11)
+- [x] 12 - Footer (node-id: 62:2)
+- [x] 13 - Copyright (node-id: 62:9)
 
-**Next section:** 10 — FAQ.
+**Next section:** None — all 13 sections are complete.
 
 ---
 

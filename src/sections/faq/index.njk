@@ -1,0 +1,54 @@
+{% set faqs = [
+  {
+    question: "HOW TO DOWNLOAD THE GAME ?",
+    answer: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, iste, sed error at adipisci repellat rem maiores provident voluptatem ipsum autem fugiat."
+  },
+  {
+    question: "IS THERE ANY AGE RESTRICTIONS ?",
+    answer: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, iste, sed error at adipisci repellat rem maiores provident voluptatem ipsum autem fugiat."
+  },
+  {
+    question: "HOW TO BECOME A TEAM MEMBER ?",
+    answer: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, iste, sed error at adipisci repellat rem maiores provident voluptatem ipsum autem fugiat."
+  },
+  {
+    question: "IS THERE ANY REWARD FOR WINNERS ?",
+    answer: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, iste, sed error at adipisci repellat rem maiores provident voluptatem ipsum autem fugiat."
+  }
+] %}
+
+<section class="s-faq" data-section="faq" id="faq">
+  <div class="container">
+    <div class="s-faq__heading" data-faq-heading>
+      <h2 class="s-faq__title">
+        <span class="s-faq__line"><span data-faq-line>FREQUENTLY ASKED QUESTION</span></span>
+        <span class="s-faq__line"><span data-faq-line>“QUESTION &amp; ANSWER”</span></span>
+      </h2>
+      <span class="s-faq__rule" data-faq-rule aria-hidden="true"></span>
+    </div>
+
+    <div class="s-faq__grid" data-faq-grid>
+      {% for faq in faqs %}
+        <article class="s-faq__item{% if loop.first %} is-open{% endif %}" data-faq-item>
+          <button
+            class="s-faq__trigger"
+            type="button"
+            aria-expanded="{{ 'true' if loop.first else 'false' }}"
+            aria-controls="faq-answer-{{ loop.index }}"
+            data-faq-trigger
+          >
+            <span class="s-faq__badge">{{ loop.index }}</span>
+            <span class="s-faq__question">{{ faq.question }}</span>
+          </button>
+
+          <div class="s-faq__answer" id="faq-answer-{{ loop.index }}" data-faq-answer>
+            <p>{{ faq.answer }}</p>
+          </div>
+        </article>
+      {% endfor %}
+
+      <span class="s-faq__divider s-faq__divider--v" aria-hidden="true"></span>
+      <span class="s-faq__divider s-faq__divider--h" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>

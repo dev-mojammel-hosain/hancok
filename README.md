@@ -1,8 +1,8 @@
 # Hancok
 
-Premium GSAP motion website built from the Figma audit. The repository has the
-completed foundation plus **Section 01 — Navbar**. Sections 02–13 are still
-pending; the temporary system-check canvas remains for now.
+Premium GSAP motion website built from the Figma file `Hancok (edu)`. All 13
+sections are implemented, including the nested Catalog inside Sale and the
+Newsletter CTA that overlaps the Footer by 83 px.
 
 ## Requirements
 
@@ -17,7 +17,8 @@ pending; the temporary system-check canvas remains for now.
 | `npm run build` | Production build into `dist/` |
 | `npm start` | Serve the production build with Express |
 | `npm run preview` | Build and start the production server |
-| `npm run check:console` | Headless Edge/Chrome pass checking console errors, 404s, Lenis, and ScrollTrigger |
+| `npm run check:console` | Headless Edge/Chrome pass checking console errors, 404s, section count, preloader handoff, Lenis, ScrollTrigger, and lazy images |
+| `npm run check:mobile` | 390 px pass checking sections, preloader, horizontal overflow, HTTP failures, and eager/lazy images |
 | `npm run clean` | Remove `dist/` |
 
 ## Stack
@@ -41,7 +42,7 @@ src/
   partials/             Shared head/scripts partials
   sections/             One isolated folder per Figma section
   components/           Shared UI components
-  styles/               variables.css, global.css, temporary foundation.css
+  styles/               variables.css, global.css, preloader.css, section styles
   animations/           GSAP + Lenis core, config, context registry, effects
   scripts/              Browser entry (main.js)
   data/                 Content JSON for repeatable cards/sliders
@@ -65,8 +66,9 @@ Window-mode Lenis does not require `ScrollTrigger.scrollerProxy`. An opt-in
 `createScrollerProxy()` helper is exported for a future wrapper-based smooth
 scroll implementation.
 
-The temporary `foundation-check` module demonstrates the registration pattern
-and is removed when section 01 is built.
+Each section owns an animation module in `src/animations/` and is registered in
+order from `initMotion()`. Section timelines live inside the section's scoped
+`gsap.context()`, and desktop-heavy parallax is gated by `gsap.matchMedia()`.
 
 ## Design tokens
 
@@ -82,9 +84,26 @@ and is removed when section 01 is built.
 
 ## Current status
 
-- Dev server and production build are the verification surface.
-- `/api/health` and a `POST /api/subscribe` stub are available.
-- Section 01 — Navbar is implemented with a fixed/transparent desktop bar,
-  scroll state, Lenis scroll lock, and an accessible mobile drawer.
-- Sections 02–13 are pending. The temporary foundation canvas remains until
-  the Hero section replaces it.
+All 13 sections are built and verified:
+
+1. Navbar
+2. Hero / Banner
+3. About
+4. Popular Games
+5. Tournament / Live
+6. Sale / Black Friday
+7. Catalog (nested in Sale)
+8. Store / Accessories
+9. Team
+10. FAQ
+11. Newsletter CTA (83 px Footer overlap)
+12. Footer
+13. Copyright
+
+A branded preloader hands off into the Hero intro. `ScrollTrigger.refresh()`
+runs after fonts, window load, and lazy-image loads. `/api/health` and
+`POST /api/subscribe` are available, and the newsletter form exercises the
+subscribe endpoint with success/error states.
+
+Verification: `npm run build` and `npm run check:console` pass in development
+and against the production server.

@@ -85,7 +85,7 @@ try {
     await document.fonts.ready;
   });
 
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(900);
 
   pageDetails = await page.evaluate(() => {
     const bodyStyle = getComputedStyle(document.body);
@@ -97,6 +97,13 @@ try {
     return {
       title: document.title,
       motion: document.documentElement.dataset.motion,
+      sections: document.querySelectorAll('[data-section]').length,
+      preloaderHidden: (() => {
+        const preloader = document.querySelector('[data-preloader]');
+        return preloader
+          ? getComputedStyle(preloader).visibility === 'hidden'
+          : false;
+      })(),
       lenis: Boolean(window.__HANCOK_MOTION__?.lenis),
       lenisRootClass: document.documentElement.classList.contains('lenis'),
       bodyFont: bodyStyle.fontFamily,
@@ -119,6 +126,14 @@ try {
 
   if (pageDetails.motion !== 'ready') {
     issues.push(`motion state: ${pageDetails.motion}`);
+  }
+
+  if (pageDetails.sections !== 13) {
+    issues.push(`section count: ${pageDetails.sections} (expected 13)`);
+  }
+
+  if (!pageDetails.preloaderHidden) {
+    issues.push('preloader did not hand off to the hero.');
   }
 
   if (!pageDetails.lenis || !pageDetails.lenisRootClass) {
@@ -172,6 +187,28 @@ try {
 
   if (scrollResult.maxScroll > 0 && scrollResult.scrollY <= 0) {
     issues.push('Smooth scroll did not move the page.');
+  }
+
+  await page.evaluate(async () => {
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    for (let y = 0; y <= maxScroll; y += 700) {
+      window.__HANCOK_MOTION__?.lenis?.scrollTo(y, { immediate: true });
+      await new Promise((resolve) => window.setTimeout(resolve, 60));
+    }
+  });
+
+  await page.waitForTimeout(700);
+
+  const brokenImages = await page.evaluate(() =>
+    [...document.images]
+      .filter((image) => !image.complete || image.naturalWidth === 0)
+      .map((image) => image.currentSrc || image.src),
+  );
+
+  if (brokenImages.length > 0) {
+    issues.push(`broken images: ${brokenImages.join(', ')}`);
   }
 
   await page.evaluate(() => {

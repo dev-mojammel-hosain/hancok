@@ -1,0 +1,243 @@
+/* 10 — FAQ */
+
+.s-faq {
+  position: relative;
+  padding-block: 55px 200px;
+  background: var(--color-ink-900);
+  color: var(--color-white);
+}
+
+.s-faq__heading {
+  position: relative;
+  max-width: 493px;
+}
+
+.s-faq__title {
+  margin: 0;
+  font: var(--type-faq-heading);
+  letter-spacing: var(--ls-faq-heading);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.s-faq__line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.06em;
+}
+
+.s-faq__line > span {
+  display: block;
+}
+
+.s-faq__rule {
+  position: absolute;
+  left: 364px;
+  bottom: 9px;
+  width: 129px;
+  height: 3px;
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+
+.s-faq__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 539px));
+  column-gap: 242px;
+  row-gap: 151px;
+  margin-block-start: 92px;
+}
+
+.s-faq__item {
+  position: relative;
+  min-height: 109px;
+}
+
+.s-faq__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.s-faq__badge {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font: var(--type-faq-number);
+  letter-spacing: var(--ls-faq-number);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.s-faq__question {
+  position: absolute;
+  top: 0;
+  left: 112px;
+  display: block;
+  color: var(--color-white);
+  font: var(--type-faq-question);
+  letter-spacing: var(--ls-faq-question);
+  text-transform: uppercase;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.s-faq__answer {
+  position: absolute;
+  top: 37px;
+  left: 112px;
+  width: 427px;
+  max-height: 72px;
+  overflow: hidden;
+  color: var(--text-muted-accessible);
+  font: var(--type-body);
+  letter-spacing: 0.01em;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    visibility var(--duration-fast) var(--ease-out);
+}
+
+.s-faq__item.is-open .s-faq__answer {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.s-faq__item.is-open .s-faq__question {
+  color: var(--color-accent);
+}
+
+.s-faq__item.is-open .s-faq__badge {
+  transform: rotate(90deg);
+}
+
+.s-faq__trigger:hover .s-faq__badge {
+  transform: scale(1.05);
+}
+
+.s-faq__item.is-open .s-faq__trigger:hover .s-faq__badge {
+  transform: rotate(90deg) scale(1.05);
+}
+
+.s-faq__trigger:hover .s-faq__question {
+  transform: translateX(4px);
+}
+
+.s-faq__divider {
+  position: absolute;
+  background: var(--color-grey-500);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.s-faq__divider--v {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+
+.s-faq__divider--h {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+@media (max-width: 1100px) {
+  .s-faq {
+    padding-block: 64px 120px;
+  }
+
+  .s-faq__grid {
+    column-gap: 80px;
+    row-gap: 110px;
+  }
+}
+
+@media (max-width: 800px) {
+  .s-faq {
+    padding-block: 64px 80px;
+  }
+
+  .s-faq__heading {
+    max-width: 100%;
+  }
+
+  .s-faq__title {
+    font-size: clamp(1.75rem, 7vw, 2.375rem);
+  }
+
+  .s-faq__rule {
+    position: static;
+    display: block;
+    margin-block-start: 16px;
+  }
+
+  .s-faq__grid {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+    margin-block-start: 40px;
+  }
+
+  .s-faq__divider {
+    display: none;
+  }
+
+  .s-faq__item {
+    min-height: 0;
+    padding-block: 20px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .s-faq__item:last-of-type {
+    border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .s-faq__trigger {
+    position: static;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+  }
+
+  .s-faq__badge {
+    position: static;
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+  }
+
+  .s-faq__question {
+    position: static;
+    font-size: 20px;
+  }
+
+  .s-faq__answer {
+    position: static;
+    width: auto;
+    max-height: 0;
+    margin-block-start: 10px;
+    margin-inline-start: 72px;
+    transform: none;
+  }
+
+  .s-faq__item.is-open .s-faq__answer {
+    max-height: 240px;
+  }
+}

@@ -26,6 +26,10 @@ import { initSale } from './sale.js';
 import { initCatalog } from './catalog.js';
 import { initStore } from './store.js';
 import { initTeam } from './team.js';
+import { initFaq } from './faq.js';
+import { initNewsletter } from './newsletter.js';
+import { initFooter } from './footer.js';
+import { initCopyright } from './copyright.js';
 import './effects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -135,6 +139,10 @@ export function initMotion() {
   initCatalog(motion);
   initStore(motion);
   initTeam(motion);
+  initFaq(motion);
+  initNewsletter(motion);
+  initFooter(motion);
+  initCopyright(motion);
 
   document.querySelectorAll('img').forEach((image) => {
     if (!image.complete) {
